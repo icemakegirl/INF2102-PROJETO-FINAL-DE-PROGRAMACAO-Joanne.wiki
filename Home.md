@@ -4,23 +4,24 @@
 
 # 📄 Breve Descrição
 
-Este projeto utiliza LLMs para classificar postagens de redes sociais que
+Este programa usa LLMs para classificar postagens de redes sociais que
 abordam **Diversidade, Equidade, Inclusão e Acessibilidade (DEIA)**.
 
 Ele realiza duas classificações:
 
-## 1. Subtema DEIA
+## 1. DEIA Subtopic Classification
 
--   Raça\
--   Gênero\
--   Inclusão\
--   LGBTQIA+
+-   **race** (Raça)
+-   **gender** (Gênero)
+-   **inclusion** (Inclusão)
+-   **LGBTQIA+**
+-   **none** (Nenhum)
 
-## 2. Posicionamento dos posts
+## 2. Post Stance Classification
 
--   Pro-DEIA\
--   Anti-DEIA\
--   Neutro
+-   **pro-DEIA** (Pró-DEIA)
+-   **anti-DEIA** (Anti-DEIA)
+-   **neutral** (Neutro)
 
 ### Usuários Primários
 
@@ -40,8 +41,6 @@ Ele realiza duas classificações:
 -   Pode reproduzir vieses dos modelos\
 -   Ironia e sarcasmo podem causar erros\
 
-------------------------------------------------------------------------
-
 # 🔭 Visão de Projeto
 
 ## ✅ Cenário Positivo 1
@@ -50,8 +49,8 @@ Ana analisa discursos sobre políticas de cotas. Ela insere:\
 *"Ações afirmativas são essenciais para corrigir desigualdades
 históricas."*\
 O modelo retorna:\
-- Subtema: raça\
-- Posição: Pro-DEIA
+- Subtema: race\
+- Posição: pro-DEIA
 
 ## ✅ Cenário Positivo 2
 
@@ -59,7 +58,7 @@ Pedro pesquisa mensagens anti-LGBTQIA+. Ele insere:\
 *"Casamento gay deveria ser proibido."*\
 O modelo retorna:\
 - Subtema: LGBTQIA+\
-- Posição: Anti-DEIA
+- Posição: anti-DEIA
 
 ------------------------------------------------------------------------
 
@@ -67,13 +66,13 @@ O modelo retorna:\
 
 Ironia:\
 *"Claro que empresas contratam PCDs por inclusão... só que não."*\
-O modelo classifica incorretamente como "pro".
+O modelo classifica incorretamente como "pro-DEIA".
 
 ## ❌ Cenário Negativo 2
 
 Texto com múltiplos subtemas:\
 *"Mulheres negras sofrem dupla exclusão."*\
-O modelo retorna apenas "gênero", ignorando "raça".
+O modelo retorna apenas "gender", ignorando "race".
 
 ------------------------------------------------------------------------
 
@@ -83,8 +82,8 @@ O modelo retorna apenas "gênero", ignorando "raça".
 
 -   Classificar subtema\
 -   Classificar posição\
--   Executar os LLMs utilizando o HuggingFace\
--   Usar prompting Few-shot, One-shot e Zero-shot\
+-   Executar via HuggingFace\
+-   Usar prompting few-shot, One-shot e zero-shot\
 -   Retornar resposta estruturada
 
 ## Requisitos Não-Funcionais
@@ -92,13 +91,12 @@ O modelo retorna apenas "gênero", ignorando "raça".
 -   Rodar em GPU (Colab)\
 -   Notebook simples e reprodutível\
 -   Baixa complexidade operacional
--   Python 3.10
 
 ------------------------------------------------------------------------
 
 # 🏗 Arquitetura
 
-    Entrada → Prompt → LLM → Subtema + Posicionamento do Post → Saída
+    Entrada → Prompt → LLM → Subtema + Posição → Saída
 
 ------------------------------------------------------------------------
 
@@ -138,13 +136,47 @@ login("TOKEN")
 
 ### Passo 4 --- Criar prompt
 
-    Texto: "Ideologia de gênero é um absurdo."
-    Subtema: gênero
-    Posição: anti
+**Subtopic Classification:**
+```
+You are an expert in classifying text about Diversity, Equity, Inclusion, and Accessibility (DEIA).
 
-    Texto: {seu_texto}
-    Subtema:
-    Posição:
+Examples:
+
+Input: "We need more women in leadership positions."
+Output: gender
+
+Input: "This policy supports minorities in the hiring process."
+Output: race
+
+Input: "All employees must wear their ID badges."
+Output: none
+
+Classify the following sentence using only the subtopics: gender, race, LGBTQIA+, inclusion or none:
+
+Input: "{post}"
+Output:
+```
+
+**Stance Classification:**
+```
+You are a language model trained to classify comments based on their stance toward DEIA (Diversity, Equity, Inclusion, and Accessibility).
+
+Examples:
+
+Input: "We need more women and people of color in leadership roles."
+Output: pro-DEIA
+
+Input: "Hiring should be based on merit, not race or gender."
+Output: anti-DEIA
+
+Input: "Our company is hosting a webinar on leadership strategies."
+Output: neutral
+
+Rate the following comment using only the following rating options: pro-DEIA, anti-DEIA or neutral.
+
+Input: "{post}"
+Output:
+```
 
 ### Passo 5 --- Executar
 
@@ -172,4 +204,3 @@ O pipeline retornará os dois rótulos.
 
 Este projeto avalia o quanto LLMs conseguem compreender temas DEIA e
 identificar posições sociais expressas em textos.
-
