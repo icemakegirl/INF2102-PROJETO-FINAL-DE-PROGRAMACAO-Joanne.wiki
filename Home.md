@@ -186,15 +186,11 @@ O pipeline retornará os dois rótulos.
 
 # ⚠️ Possíveis Problemas
 
-### C1 --- Texto longo
-
-→ Corte a entrada.
-
-### C2 --- Erro de interpretação
+### C1 --- Erro de interpretação
 
 → Adicione mais exemplos few-shot.
 
-### C3 --- Mistura de subtemas
+### C2 --- Mistura de subtemas
 
 → O modelo retorna apenas 1 subtema dominante.
 
