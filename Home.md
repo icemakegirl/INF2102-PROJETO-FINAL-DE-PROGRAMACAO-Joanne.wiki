@@ -88,9 +88,9 @@ O modelo retorna apenas "gender", ignorando "race".
 
 ## Requisitos Não-Funcionais
 
--   Rodar em GPU (Colab)\
+-   Python 3.12.8
 -   Notebook simples e reprodutível\
--   Baixa complexidade operacional
+-   Intel Core I7
 
 ------------------------------------------------------------------------
 
